@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="Nomad Development — independent Roblox game development, gameplay systems, scripting and UI.">
+  <title>Nomad Development</title>
+  <style>
+    :root{--bg:#0b0b0e;--panel:#121217;--panel2:#17171e;--line:#29252d;--text:#f4f1f4;--muted:#a49da8;--red:#c0183b;--bright:#ed4264;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#350d1b35,transparent 34rem),var(--bg);color:var(--text);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.mono,.eyebrow,.index,.tag,.nav a{font-family:var(--mono)}.accent{color:var(--bright)}
+    header{position:sticky;top:0;z-index:5;background:#0b0b0eed;border-bottom:1px solid #29252dcc;backdrop-filter:blur(14px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:-.045em;font-size:17px}.mark{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border:1px solid #762037;border-radius:8px;background:#3b0b19;color:#ff6681;font:700 14px var(--mono)}.links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:12px}.links a:hover{color:#fff}.links .contact-link{padding:8px 12px;background:var(--red);color:white;border-radius:6px}
+    .hero{padding:100px 0 86px;max-width:1080px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ed7890}.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bright);margin:0 10px 1px 0;box-shadow:0 0 12px #ed426477}h1{font-size:clamp(43px,7vw,76px);line-height:1.02;letter-spacing:-.07em;margin:22px 0 20px;max-width:800px}h1 span{color:var(--bright)}.lead{max-width:650px;color:#b9b2bd;font-size:16px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid var(--line);border-radius:7px;font-size:13px;font-weight:650;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#783047}.primary{background:var(--red);border-color:var(--red)}.primary:hover{background:#d02045}
+    section{padding:66px 0;border-top:1px solid #211e24}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.index{color:var(--bright);font-size:11px;letter-spacing:.1em}h2{font-size:clamp(28px,4vw,39px);letter-spacing:-.055em;line-height:1.15;margin:7px 0 0}.section-note{max-width:430px;color:var(--muted);font-size:13px;margin:0}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.project{padding:23px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#17151b,#101014);display:flex;flex-direction:column;min-height:230px;transition:.2s}.project:hover{transform:translateY(-3px);border-color:#713047}.project-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:20px}.num{color:#716a76;font:11px var(--mono)}.type{font:10px var(--mono);color:#ed8298;background:#2b101a;border:1px solid #47212d;border-radius:4px;padding:4px 7px}h3{font-size:21px;letter-spacing:-.035em;margin:0 0 5px}.role{color:#f07891;font:10px var(--mono);margin-bottom:12px}.project p,.service p{font-size:13px;color:#aaa3ae;line-height:1.8;margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:18px}.tag{font-size:10px;color:#c6bdca;border:1px solid #302a33;border-radius:4px;padding:4px 7px}.project-link{display:inline-block;color:#ff8199;font-size:12px;margin-top:17px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.service{padding:19px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.symbol{display:grid;place-items:center;width:31px;height:31px;border:1px solid #5b1a2b;border-radius:7px;background:#2c1019;color:#ff718c;font:13px var(--mono);margin-bottom:13px}.service h3{font-size:15px}
+    .studio-panel{padding:25px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.studio-title{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 20px}.studio-grid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px}.studio-item{width:76px;height:76px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#09090c;transition:.2s}.studio-item:hover{border-color:var(--bright);transform:translateY(-2px)}.studio-item img{width:100%;height:100%;object-fit:cover}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:25px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(115deg,#171217,#111115 60%)}.about p{margin:0;color:#b5aeb9;font-size:14px}.skills{display:flex;flex-wrap:wrap;align-content:start;gap:8px}.skill{font:10px var(--mono);padding:6px 9px;border:1px solid #38303b;border-radius:5px;color:#ddd4df}
+    .contact{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;padding:28px;border:1px solid #4d1928;border-radius:10px;background:radial-gradient(ellipse at 100% 0%,#6c10252c,transparent 55%),#121014}.contact p{max-width:570px;color:var(--muted);font-size:14px}.handle{display:inline-block;padding:7px 11px;border:1px solid #72273e;border-radius:6px;background:#2c0e18;color:#ff6b87;font:700 14px var(--mono)}.contact-actions{display:flex;flex-direction:column;gap:9px;min-width:175px}footer{padding:22px 0;color:#817985;font:10px var(--mono)}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    .terms{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:16px 19px}
+    .terms summary{cursor:pointer;color:#eee;font-weight:650;font-size:14px}
+    .terms ol{margin:14px 0 0;padding-left:22px;color:var(--muted);font-size:12px}
+    .terms li{padding:5px 0}
+    @media(max-width:720px){.hero{padding:70px 0}.section-head{display:block}.section-note{margin-top:12px}.services{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.contact{grid-template-columns:1fr}.contact-actions{flex-direction:row;flex-wrap:wrap}}
+    @media(max-width:520px){.wrap{width:calc(100% - 28px)}nav{align-items:flex-start;flex-direction:column;padding:12px 0}.links{gap:13px;flex-wrap:wrap;font-size:11px}.projects,.services{grid-template-columns:1fr}.project{padding:19px}.contact-actions{flex-direction:column}.contact-actions .btn{width:100%}section{padding:52px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span>nomad<span class="accent">.</span>development</a>
+  <div class="links"><a href="#work">Featured work</a><a href="projects.html">All projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#terms">Terms</a><a class="contact-link" href="#contact">Contact ↗</a></div>
+</nav></header>
+<main>
+  <div class="wrap hero" id="home">
+    <div class="eyebrow">Independent Roblox development</div>
+    <h1>Building games.<br><span>Engineering play.</span></h1>
+    <p class="lead">I'm Nomad, an independent game developer focused on Roblox scripting, gameplay systems, UI, physics and technical problem-solving. I take ideas from concept to implementation, and help existing projects become more reliable, cohesive experiences.</p>
+    <div class="actions"><a class="btn primary" href="projects.html">Explore projects ↗</a><a class="btn" href="https://ko-fi.com/nomadedevelopment" target="_blank" rel="noopener">Commission me ↗</a></div>
+  </div>
+
+  <section id="work"><div class="wrap">
+    <div class="section-head"><div><div class="index">01 / SELECTED WORK</div><h2>Featured projects</h2></div><p class="section-note">A few projects that represent the range of systems, mechanics and development work I take on.</p></div>
+    <div class="projects">
+      <article class="project"><div class="project-top"><span class="num">PROJECT_001</span><span class="type">PHYSICS / GAMEPLAY</span></div><h3>Project Air Hockey</h3><div class="role">ROLE: LEAD DEVELOPER</div><p>Led development of the core air hockey system, including physics, raycasting and supporting gameplay functionality. Also contributed to balancing and UI integration.</p><div class="tags"><span class="tag">Physics</span><span class="tag">Raycasting</span><span class="tag">Optimization</span><span class="tag">UI</span></div></article>
+      <article class="project"><div class="project-top"><span class="num">PROJECT_002</span><span class="type">UGC / FULL STACK</span></div><h3>UGC Homestore</h3><div class="role">ROLE: SOLE SCRIPTER</div><p>Built the experience's scripting across the front end and back end, taking ownership of the implementation and the systems connecting the player-facing experience.</p><div class="tags"><span class="tag">Full-stack</span><span class="tag">Front end</span><span class="tag">Back end</span><span class="tag">Luau</span></div><a class="project-link" href="projects.html#ugc-homestore">View project details ↗</a></article>
+      <article class="project"><div class="project-top"><span class="num">PROJECT_003</span><span class="type">GAMEPLAY / SYSTEMS</span></div><h3>Tower Defense</h3><div class="role">ROLE: GAMEPLAY SYSTEMS & REPAIRS</div><p>Coordinated project repairs and developed a broad range of enemy, tower, ability and UI systems, alongside substantial mathematical fixes and rework.</p><div class="tags"><span class="tag">Enemy mechanics</span><span class="tag">Tower systems</span><span class="tag">Abilities</span><span class="tag">UI</span><span class="tag">Math rework</span></div><a class="project-link" href="projects.html#tower-defense">View project details ↗</a></article>
+      <article class="project"><div class="project-top"><span class="num">PROJECT_004</span><span class="type">HORROR</span></div><h3>Soloure</h3><div class="role">ROLE: LEAD SCRIPTER</div><p>Worked across gameplay mechanics and UI while handling fixes, balancing and refinements to support the overall experience.</p><div class="tags"><span class="tag">Gameplay</span><span class="tag">UI</span><span class="tag">Bug fixes</span><span class="tag">Balancing</span></div></article>
+    </div>
+    <p class="section-note" style="margin-top:18px">See the full portfolio, including additional work and video demonstrations, on the <a class="accent" href="projects.html">projects page ↗</a>.</p>
+  </div></section>
+
+  <section id="services"><div class="wrap">
+    <div class="section-head"><div><div class="index">02 / WHAT I DO</div><h2>Development services</h2></div><p class="section-note">From a single mechanic to connected systems across an entire experience.</p></div>
+    <div class="services">
+      <article class="service"><span class="symbol">&lt;/&gt;</span><h3>Scripting & gameplay</h3><p>Gameplay mechanics, interactive systems, game loops and progression.</p></article>
+      <article class="service"><span class="symbol">◎</span><h3>Systems development</h3><p>Building complete systems and connecting the parts that make a game work.</p></article>
+      <article class="service"><span class="symbol">▤</span><h3>UI & functionality</h3><p>Implementing interfaces and connecting player interactions to game systems.</p></article>
+      <article class="service"><span class="symbol">↗</span><h3>Balancing</h3><p>Progression, gameplay values, economies and practical game balance.</p></article>
+      <article class="service"><span class="symbol">⌘</span><h3>Fixes & optimization</h3><p>Debugging, repairing existing code and improving system reliability.</p></article>
+      <article class="service"><span class="symbol">✳</span><h3>Technical design</h3><p>Refining mechanics and solving implementation challenges throughout development.</p></article>
+    </div>
+  </div></section>
+
+  <section id="studios"><div class="wrap"><div class="studio-panel">
+    <p class="studio-title">Some studios I've worked with</p>
+    <div class="studio-grid">
+      <a class="studio-item" href="https://www.roblox.com/communities/17377401/ARP-Community#!/about" target="_blank" rel="noopener"><img src="Arp.png.webp" alt="ARP Community" loading="lazy"></a>
+      <a class="studio-item" href="https://www.roblox.com/communities/33727810/On-the-Peninsula#!/about" target="_blank" rel="noopener"><img src="OTP.png.webp" alt="On the Peninsula" loading="lazy"></a>
+      <a class="studio-item" href="https://www.roblox.com/communities/4311276/Echelon-Hotels-Group#!/about" target="_blank" rel="noopener"><img src="EH.png.webp" alt="Echelon Hotels Group" loading="lazy"></a>
+      <a class="studio-item" href="https://www.roblox.com/communities/34186661/Darkzone-Armory#!/about" target="_blank" rel="noopener"><img src="DZA.Png.webp" alt="Darkzone Armory" loading="lazy"></a>
+      <a class="studio-item" href="https://www.roblox.com/communities/15264169/Novad-Architects#!/about" target="_blank" rel="noopener"><img src="Novad.png.webp" alt="Novad Architects" loading="lazy"></a>
+      <span class="studio-item"><img src="TOHOU.webp" alt="TOHOU" loading="lazy"></span>
+    </div>
+  </div></div></section>
+
+  <section id="about"><div class="wrap">
+    <div class="section-head"><div><div class="index">03 / APPROACH</div><h2>More than just code</h2></div></div>
+    <div class="about"><p>I approach development from both a technical and gameplay perspective. A system should not only work; it should fit the game, feel right to players and remain practical to maintain. My work ranges from individual mechanics to larger systems connecting UI, progression, balancing and gameplay.</p><div class="skills"><span class="skill">Roblox Studio</span><span class="skill">Lua / Luau</span><span class="skill">C++</span><span class="skill">JavaScript</span><span class="skill">Gameplay Systems</span><span class="skill">Physics</span><span class="skill">UI Implementation</span><span class="skill">Optimization</span><span class="skill">Game Balancing</span><span class="skill">GitHub</span><span class="skill">Rojo</span></div></div>
+  </div></section>
+
+
+  <section id="terms"><div class="wrap">
+    <div class="section-head"><div><div class="index">04 / COMMISSION TERMS</div><h2>Working together</h2></div><p class="section-note">A short, expandable overview of the commission guidelines.</p></div>
+    <details class="terms">
+      <summary>Read commission rules & guidelines</summary>
+      <ol>
+        <li><strong>Respect the workflow:</strong> commissions are handled alongside existing commitments and personal time.</li>
+        <li><strong>Reasonable timelines:</strong> avoid unnecessary pressure or repeated requests to rush agreed work.</li>
+        <li><strong>Availability:</strong> messages sent during personal time or off-hours will be answered when available.</li>
+        <li><strong>Professional conduct:</strong> hostility, threats, condescension and disrespect are not acceptable.</li>
+        <li><strong>Clear communication:</strong> questions and feedback are welcome; demands and micromanagement are not.</li>
+        <li><strong>Milestones:</strong> agreed deadlines are managed proactively, and unexpected delays will be communicated.</li>
+        <li><strong>Right to refuse:</strong> proposals may be declined and commissions may be terminated in cases of abusive conduct or repeated breaches of these guidelines.</li>
+      </ol>
+    </details>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="section-head"><div><div class="index">04 / GET IN TOUCH</div><h2>Have a project in mind?</h2></div></div>
+    <div class="contact"><div><p>If you need a gameplay mechanic, a complete system, help improving an existing game or support with balancing and polish, tell me what you're building and what you need.</p><span class="handle">Discord: nomadw</span><p>Pricing is discussed and agreed upon before payment, based on the project's scope. Payments accepted through PayPal and Ko-fi.</p></div><div class="contact-actions"><a class="btn primary" href="https://ko-fi.com/nomadedevelopment" target="_blank" rel="noopener">Ko-fi commissions ↗</a><a class="btn" href="https://create.roblox.com/talent/creators/517928615" target="_blank" rel="noopener">Roblox Creator Page ↗</a></div></div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 NOMAD DEVELOPMENT</span><span>BUILT WITH INTENTION <span class="accent">/</span> POWERED BY LUAU</span></div></footer>
+</body></html>
