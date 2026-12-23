@@ -1,91 +1,463 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0b0e">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
   <meta name="description" content="Selected Roblox development projects by Nomad Development.">
   <title>Projects — Nomad Development</title>
   <style>
-    :root{--bg:#0b0b0e;--panel:#121217;--line:#29252d;--text:#f4f1f4;--muted:#aaa3ae;--red:#c0183b;--bright:#ed4264;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#350d1b35,transparent 34rem),var(--bg);color:var(--text);font:15px/1.7 var(--sans)}a{color:inherit;text-decoration:none}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}.mono,.eyebrow,.index,.tag{font-family:var(--mono)}.accent{color:var(--bright)}
-    header{position:sticky;top:0;z-index:5;background:#0b0b0eed;border-bottom:1px solid #29252dcc;backdrop-filter:blur(14px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:-.04em}.mark{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border:1px solid #762037;border-radius:8px;background:#3b0b19;color:#ff6681;font:700 14px var(--mono)}.navlinks{display:flex;gap:20px;color:var(--muted);font:11px var(--mono)}.navlinks a:hover{color:white}
-    .hero{padding:75px 0 55px}.eyebrow{color:#ed7890;font-size:11px;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-.065em;margin:15px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.index{font-size:11px;color:var(--bright);letter-spacing:.1em}section{padding:45px 0;border-top:1px solid #211e24}.section-head{margin-bottom:23px}h2{font-size:29px;letter-spacing:-.05em;margin:5px 0}.intro{color:var(--muted);font-size:13px;max-width:650px;margin:0}
-    .case{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:90px}.case:first-of-type{border-top:0}.case-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.case h3{font-size:25px;letter-spacing:-.04em;margin:0}.role{font:10px var(--mono);color:#f07891;margin:5px 0 15px}.pill{font:10px var(--mono);color:#ed8298;border:1px solid #47212d;background:#2b101a;padding:4px 8px;border-radius:4px;white-space:nowrap}.case p{color:#b5aeb9;font-size:13px;max-width:800px;margin:0 0 13px}.contrib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:17px}.contrib div{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:11px 13px;color:#c9c2cc;font-size:12px}.contrib strong{display:block;color:#fff;font-size:12px;margin-bottom:3px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tag{font-size:10px;color:#c6bdca;border:1px solid #302a33;border-radius:4px;padding:4px 7px}
-    .media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.media{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#101014}.media video{display:block;width:100%;aspect-ratio:16/9;background:#050507;object-fit:contain}.media figcaption{padding:9px 12px;color:var(--muted);font:10px var(--mono)}.media-note{color:#89828e;font-size:11px;margin-top:12px}
-    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gallery figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#111}.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.gallery figcaption{padding:8px 10px;font:10px var(--mono);color:var(--muted)}
-    .other-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.other{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.other h3{font-size:16px;margin:0 0 5px}.other p{font-size:12px;color:var(--muted);margin:0}
-    .back{display:inline-block;margin-top:24px;color:#ff8199;font-size:12px}footer{padding:22px 0;border-top:1px solid #211e24;color:#817985;font:10px var(--mono)}
-    @media(max-width:650px){.wrap{width:calc(100% - 28px)}nav{align-items:flex-start;flex-direction:column;padding:12px 0}.navlinks{gap:13px;flex-wrap:wrap}.case-head{display:block}.pill{display:inline-block;margin-bottom:12px}.contrib,.media-grid,.other-list{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+    :root {
+      --bg: #0a0a0d;
+      --panel: #121217;
+      --line: #28242e;
+      --line-soft: #1e1b22;
+      --text: #f5f2f5;
+      --muted: #a39ca8;
+      --red: #c0183b;
+      --bright: #f04b6c;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 60rem 36rem at 85% -10%, rgba(192, 24, 59, 0.14), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin: auto; }
+    .mono, .eyebrow, .index, .tag, .nav-links a { font-family: var(--mono); }
+    .accent { color: var(--bright); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 10, 13, 0.86);
+      border-bottom: 1px solid rgba(40, 36, 46, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 16.5px;
+    }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-right: 10px;
+      border: 1px solid #762037;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #420c1c, #240811);
+      color: #ff6e89;
+      font: 700 13px var(--mono);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .hero { padding: 80px 0 56px; }
+    .eyebrow {
+      color: #f08299;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin: 14px 0 16px;
+    }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0; font-size: 15.5px; }
+
+    section { padding: 52px 0; border-top: 1px solid var(--line-soft); }
+    .section-head { margin-bottom: 26px; }
+    .index { font-size: 11px; color: var(--bright); letter-spacing: 0.12em; text-transform: uppercase; }
+    h2 { font-size: clamp(26px, 3.6vw, 32px); letter-spacing: -0.045em; margin: 6px 0 8px; }
+    .intro { color: var(--muted); font-size: 13.5px; max-width: 640px; margin: 0; }
+
+    .case {
+      padding: 28px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(155deg, #15141b, #101015);
+      scroll-margin-top: 90px;
+    }
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .case h3 { font-size: 24px; letter-spacing: -0.035em; margin: 0; }
+    .role {
+      font: 10.5px var(--mono);
+      color: #f07891;
+      letter-spacing: 0.04em;
+      margin: 6px 0 14px;
+    }
+    .pill {
+      font: 10px var(--mono);
+      color: #f0899f;
+      border: 1px solid #4c2130;
+      background: #2c101b;
+      padding: 5px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .case p { color: #b8b0bd; font-size: 13.5px; max-width: 820px; margin: 0 0 14px; line-height: 1.72; }
+
+    .contrib {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .contrib div {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #c9c2cc;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .contrib strong { display: block; color: #fff; font-size: 12.5px; margin-bottom: 3px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag {
+      font-size: 10.5px;
+      color: #cfc6d3;
+      border: 1px solid #322c37;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 5px;
+      padding: 4px 8px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .media {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0d0d11;
+    }
+    .media video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050507;
+      object-fit: contain;
+    }
+    .media figcaption {
+      padding: 10px 13px;
+      color: var(--muted);
+      font: 10.5px var(--mono);
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d0d11;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery figcaption {
+      padding: 9px 12px;
+      font: 10.5px var(--mono);
+      color: var(--muted);
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 12px 0 42px;
+      color: #ff859d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--line-soft);
+      color: #827988;
+      font: 10.5px var(--mono);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 28px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      .nav-links { gap: 14px; flex-wrap: wrap; }
+      .case { padding: 20px; }
+      .case-head { display: block; }
+      .pill { display: inline-block; margin-bottom: 12px; }
+      .contrib, .media-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span>nomad<span class="accent">.</span>development</a><div class="navlinks"><a href="index.html">HOME</a><a href="#featured">PROJECTS</a><a href="#video-library">VIDEO LIBRARY</a><a href="index.html#contact">CONTACT</a></div></nav></header>
-<main class="wrap">
-  <div class="hero"><div class="eyebrow">Portfolio / Selected work</div><h1>Projects & <span class="accent">contributions.</span></h1><p>A closer look at the games and systems I've worked on, what I was responsible for, and selected footage from development.</p></div>
-
-  <section id="featured"><div class="section-head"><div class="index">01 / FEATURED PROJECTS</div><h2>Project breakdowns</h2><p class="intro">The focus here is on my individual responsibilities and the technical work behind each experience.</p></div>
-
-    <article class="case" id="ugc-homestore">
-      <div class="case-head"><div><h3>UGC Homestore</h3><div class="role">ROLE: LEAD / SOLE SCRIPTER</div></div><span class="pill">UGC / FULL STACK</span></div>
-      <p>I was the sole scripter for UGC Homestore, responsible for building the experience's scripting across both the front end and back end. I handled the implementation end-to-end, connecting the player-facing experience with the underlying game functionality.</p>
-      <div class="contrib"><div><strong>Front-end development</strong>Player-facing functionality and interactive experience.</div><div><strong>Back-end development</strong>Underlying scripting and systems supporting the experience.</div><div><strong>End-to-end ownership</strong>Solo scripting responsibility across the project.</div><div><strong>Integration</strong>Connecting the different parts into a cohesive experience.</div></div>
-      <div class="tags"><span class="tag">Roblox</span><span class="tag">Luau</span><span class="tag">Front end</span><span class="tag">Back end</span><span class="tag">Full-stack scripting</span></div>
-      <p class="media-note">Add the UGC Homestore screenshots or demonstration video here when you identify the matching files.</p>
-    </article>
-
-    <article class="case" id="tower-defense">
-      <div class="case-head"><div><h3>Tower Defense</h3><div class="role">ROLE: GAMEPLAY SYSTEMS / REPAIR COORDINATION</div></div><span class="pill">TOWER DEFENSE</span></div>
-      <p>Contributed across core gameplay development while coordinating repairs and improvements to existing systems. My work included creating a wide range of enemy and tower mechanics, implementing abilities and UI functionality, and carrying out substantial mathematical corrections and rework.</p>
-      <div class="contrib"><div><strong>Enemy mechanics</strong>Created and developed multiple enemy behaviours and mechanics.</div><div><strong>Tower mechanics</strong>Implemented tower functionality and gameplay interactions.</div><div><strong>Abilities</strong>Developed ability systems and their gameplay functionality.</div><div><strong>UI functionality</strong>Worked on the interface logic and player-facing functions.</div><div><strong>Repair coordination</strong>Coordinated fixes and repairs across the project.</div><div><strong>Mathematical rework</strong>Addressed substantial mathematical issues in gameplay systems.</div></div>
-      <div class="tags"><span class="tag">Enemy systems</span><span class="tag">Tower systems</span><span class="tag">Abilities</span><span class="tag">UI</span><span class="tag">Debugging</span><span class="tag">Mathematical systems</span></div>
-      <div class="media-grid">
-        <figure class="media"><video controls preload="metadata"><source src="TowerSimG22.mp4" type="video/mp4">Your browser does not support this video.</video><figcaption>TowerSimG22.mp4</figcaption></figure>
-        <figure class="media"><video controls preload="metadata"><source src="TowerSimGame.mp4" type="video/mp4">Your browser does not support this video.</video><figcaption>TowerSimGame.mp4</figcaption></figure>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="index.html"><span class="mark"></></span>nomad<span class="accent">.</span>development</a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="#featured">PROJECTS</a>
+        <a href="#video-library">MEDIA</a>
+        <a href="index.html#contact">CONTACT</a>
       </div>
-    </article>
+    </nav>
+  </header>
 
-    <article class="case" id="air-hockey">
-      <div class="case-head"><div><h3>Project Air Hockey</h3><div class="role">ROLE: LEAD DEVELOPER</div></div><span class="pill">PHYSICS / GAMEPLAY</span></div>
-      <p>Led development of the core air hockey system, establishing its physics, raycasting and supporting gameplay functionality. Also worked on balancing, UI integration and design adjustments.</p>
-      <div class="tags"><span class="tag">Physics</span><span class="tag">Raycasting</span><span class="tag">Optimization</span><span class="tag">UI integration</span></div>
-    </article>
-
-    <article class="case" id="soloure">
-      <div class="case-head"><div><h3>Soloure</h3><div class="role">ROLE: LEAD SCRIPTER</div></div><span class="pill">HORROR</span></div>
-      <p>Worked across gameplay mechanics and UI while handling fixes, balancing and refinements to support the overall experience.</p>
-      <div class="tags"><span class="tag">Gameplay systems</span><span class="tag">UI</span><span class="tag">Bug fixes</span><span class="tag">Balancing</span></div>
-    </article>
-
-    <article class="case" id="dza-ugc">
-      <div class="case-head"><div><h3>DZA UGC Game</h3><div class="role">ROLE: SOLE SCRIPTER</div></div><span class="pill">UGC / UI</span></div>
-      <p>Built the complete interface for a UGC purchase-focused game, including UI design, interactive functionality and marketplace placements.</p>
-      <div class="tags"><span class="tag">Full UI</span><span class="tag">UI functionality</span><span class="tag">Marketplace</span><span class="tag">UX</span></div>
-    </article>
-
-    <article class="case" id="tagger">
-      <div class="case-head"><div><h3>Tagger!</h3><div class="role">ROLE: ASSISTANT SCRIPTER</div></div><span class="pill">BALANCING / SYSTEMS</span></div>
-      <p>Created balancing sheets covering gameplay, progression and monetization, and helped polish existing code as part of the wider development process.</p>
-      <div class="tags"><span class="tag">Balancing</span><span class="tag">Progression</span><span class="tag">Monetization</span><span class="tag">Code polish</span></div>
-    </article>
-
-    <article class="case" id="aircraft">
-      <div class="case-head"><div><h3>Aircraft Module</h3><div class="role">ROLE: SOLE SCRIPTER</div></div><span class="pill">SIMULATION / PHYSICS</span></div>
-      <p>Developed an aircraft system focused on flight physics and responsive aerial mechanics, including strafing and bombing functionality.</p>
-      <div class="tags"><span class="tag">Aircraft physics</span><span class="tag">Flight mechanics</span><span class="tag">Strafing</span><span class="tag">Bombing systems</span></div>
-    </article>
-  </section>
-
-  <section id="video-library"><div class="section-head"><div class="index">02 / VIDEO LIBRARY</div><h2>More development footage</h2><p class="intro">Additional clips can live here without crowding the individual project descriptions. Rename the captions once you've confirmed what each clip demonstrates.</p></div>
-    <div class="media-grid">
-      <figure class="media"><video controls preload="metadata"><source src="TheEvil.mov" type="video/quicktime">Your browser does not support this video.</video><figcaption>TheEvil.mov</figcaption></figure>
-      <figure class="media"><video controls preload="metadata"><source src="20261130-1437-48.7476149.mp4" type="video/mp4">Your browser does not support this video.</video><figcaption>20261130-1437-48.7476149.mp4</figcaption></figure>
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Portfolio / Selected work</div>
+      <h1>Projects & <span class="accent">contributions.</span></h1>
+      <p>A closer look at the games and systems I've worked on, what I was responsible for, and selected footage from development.</p>
     </div>
-    <div class="gallery" style="margin-top:16px">
-      <figure><img src="sc1.png" alt="Development screenshot 1" loading="lazy"><figcaption>sc1.png</figcaption></figure>
-      <figure><img src="sc2.png" alt="Development screenshot 2" loading="lazy"><figcaption>sc2.png</figcaption></figure>
-      <figure><img src="sc3.png" alt="Development screenshot 3" loading="lazy"><figcaption>sc3.png</figcaption></figure>
-    </div>
-  </section>
-  <a class="back" href="index.html">← Back to homepage</a>
-</main>
-<footer><div class="wrap">© 2026 NOMAD DEVELOPMENT <span class="accent">/</span> POWERED BY LUAU</div></footer>
-</body></html>
+
+    <section id="featured">
+      <div class="section-head">
+        <div class="index">01 / FEATURED PROJECTS</div>
+        <h2>Project breakdowns</h2>
+        <p class="intro">Individual responsibilities and technical work behind each experience.</p>
+      </div>
+
+      <article class="case" id="ugc-homestore">
+        <div class="case-head">
+          <div>
+            <h3>UGC Homestore</h3>
+            <div class="role">ROLE: LEAD / SOLE SCRIPTER</div>
+          </div>
+          <span class="pill">UGC / FULL STACK</span>
+        </div>
+        <p>Sole scripter for UGC Homestore, responsible for building the experience's scripting across both the front end and back end. Handled implementation end-to-end, connecting the player-facing experience with the underlying game functionality.</p>
+        <div class="contrib">
+          <div><strong>Front-end development</strong>Player-facing functionality and interactive experience.</div>
+          <div><strong>Back-end development</strong>Underlying scripting and systems supporting the experience.</div>
+          <div><strong>End-to-end ownership</strong>Solo scripting responsibility across the project.</div>
+          <div><strong>Integration</strong>Connecting all systems into a cohesive experience.</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Roblox</span>
+          <span class="tag">Luau</span>
+          <span class="tag">Front end</span>
+          <span class="tag">Back end</span>
+          <span class="tag">Full-stack scripting</span>
+        </div>
+      </article>
+
+      <article class="case" id="tower-defense">
+        <div class="case-head">
+          <div>
+            <h3>Tower Defense</h3>
+            <div class="role">ROLE: GAMEPLAY SYSTEMS / REPAIR COORDINATION</div>
+          </div>
+          <span class="pill">TOWER DEFENSE</span>
+        </div>
+        <p>Contributed across core gameplay development while coordinating repairs and improvements to existing systems. Work included creating enemy and tower mechanics, implementing abilities and UI functionality, and carrying out substantial mathematical corrections and rework.</p>
+        <div class="contrib">
+          <div><strong>Enemy mechanics</strong>Created and developed multiple enemy behaviours and mechanics.</div>
+          <div><strong>Tower mechanics</strong>Implemented tower functionality and gameplay interactions.</div>
+          <div><strong>Abilities</strong>Developed ability systems and their gameplay functionality.</div>
+          <div><strong>UI functionality</strong>Built interface logic and player-facing functions.</div>
+          <div><strong>Repair coordination</strong>Coordinated fixes and repairs across the project.</div>
+          <div><strong>Mathematical rework</strong>Resolved substantial mathematical issues in gameplay systems.</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Enemy systems</span>
+          <span class="tag">Tower systems</span>
+          <span class="tag">Abilities</span>
+          <span class="tag">UI</span>
+          <span class="tag">Debugging</span>
+          <span class="tag">Mathematical systems</span>
+        </div>
+        <div class="media-grid">
+          <figure class="media">
+            <video controls preload="metadata"><source src="TowerSimG22.mp4" type="video/mp4">Your browser does not support this video.</video>
+            <figcaption>Tower Defense — Gameplay Demonstration 01</figcaption>
+          </figure>
+          <figure class="media">
+            <video controls preload="metadata"><source src="TowerSimGame.mp4" type="video/mp4">Your browser does not support this video.</video>
+            <figcaption>Tower Defense — Gameplay Demonstration 02</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="case" id="air-hockey">
+        <div class="case-head">
+          <div>
+            <h3>Project Air Hockey</h3>
+            <div class="role">ROLE: LEAD DEVELOPER</div>
+          </div>
+          <span class="pill">PHYSICS / GAMEPLAY</span>
+        </div>
+        <p>Led development of the core air hockey system, establishing its physics, raycasting and supporting gameplay functionality. Also handled balancing, UI integration and design adjustments.</p>
+        <div class="tags">
+          <span class="tag">Physics</span>
+          <span class="tag">Raycasting</span>
+          <span class="tag">Optimization</span>
+          <span class="tag">UI integration</span>
+        </div>
+      </article>
+
+      <article class="case" id="soloure">
+        <div class="case-head">
+          <div>
+            <h3>Soloure</h3>
+            <div class="role">ROLE: LEAD SCRIPTER</div>
+          </div>
+          <span class="pill">HORROR</span>
+        </div>
+        <p>Worked across gameplay mechanics and UI while handling fixes, balancing and refinements to support the overall experience.</p>
+        <div class="tags">
+          <span class="tag">Gameplay systems</span>
+          <span class="tag">UI</span>
+          <span class="tag">Bug fixes</span>
+          <span class="tag">Balancing</span>
+        </div>
+      </article>
+
+      <article class="case" id="dza-ugc">
+        <div class="case-head">
+          <div>
+            <h3>DZA UGC Game</h3>
+            <div class="role">ROLE: SOLE SCRIPTER</div>
+          </div>
+          <span class="pill">UGC / UI</span>
+        </div>
+        <p>Built the complete interface for a UGC purchase-focused game, including UI design, interactive functionality and marketplace placements.</p>
+        <div class="tags">
+          <span class="tag">Full UI</span>
+          <span class="tag">UI functionality</span>
+          <span class="tag">Marketplace</span>
+          <span class="tag">UX</span>
+        </div>
+      </article>
+
+      <article class="case" id="tagger">
+        <div class="case-head">
+          <div>
+            <h3>Tagger!</h3>
+            <div class="role">ROLE: ASSISTANT SCRIPTER</div>
+          </div>
+          <span class="pill">BALANCING / SYSTEMS</span>
+        </div>
+        <p>Created balancing sheets covering gameplay, progression and monetization, and helped polish existing code as part of the wider development process.</p>
+        <div class="tags">
+          <span class="tag">Balancing</span>
+          <span class="tag">Progression</span>
+          <span class="tag">Monetization</span>
+          <span class="tag">Code polish</span>
+        </div>
+      </article>
+
+      <article class="case" id="aircraft">
+        <div class="case-head">
+          <div>
+            <h3>Aircraft Module</h3>
+            <div class="role">ROLE: SOLE SCRIPTER</div>
+          </div>
+          <span class="pill">SIMULATION / PHYSICS</span>
+        </div>
+        <p>Developed an aircraft system focused on flight physics and responsive aerial mechanics, including strafing and bombing functionality.</p>
+        <div class="tags">
+          <span class="tag">Aircraft physics</span>
+          <span class="tag">Flight mechanics</span>
+          <span class="tag">Strafing</span>
+          <span class="tag">Bombing systems</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="video-library">
+      <div class="section-head">
+        <div class="index">02 / MEDIA ARCHIVE</div>
+        <h2>Development footage & screenshots</h2>
+        <p class="intro">Selected gameplay clips and captures showcasing mechanics, systems and UI in action.</p>
+      </div>
+      <div class="media-grid">
+        <figure class="media">
+          <video controls preload="metadata"><source src="TheEvil.mov" type="video/quicktime">Your browser does not support this video.</video>
+          <figcaption>Development Footage 01</figcaption>
+        </figure>
+        <figure class="media">
+          <video controls preload="metadata"><source src="20261130-1437-48.7476149.mp4" type="video/mp4">Your browser does not support this video.</video>
+          <figcaption>Development Footage 02</figcaption>
+        </figure>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="sc1.png" alt="Development screenshot 1" loading="lazy">
+          <figcaption>Development Capture 01</figcaption>
+        </figure>
+        <figure>
+          <img src="sc2.png" alt="Development screenshot 2" loading="lazy">
+          <figcaption>Development Capture 02</figcaption>
+        </figure>
+        <figure>
+          <img src="sc3.png" alt="Development screenshot 3" loading="lazy">
+          <figcaption>Development Capture 03</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <a class="back" href="index.html">← Back to homepage</a>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 NOMAD DEVELOPMENT <span class="accent">/</span> POWERED BY LUAU</div>
+  </footer>
+</body>
+</html>
